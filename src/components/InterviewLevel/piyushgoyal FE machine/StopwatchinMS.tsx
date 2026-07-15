@@ -1,42 +1,40 @@
 import React, { useEffect, useState } from "react";
 
 const StopwatchinMS = () => {
-  const [time, setTime] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
+  const [time, setTime] = useState(0);
 
   useEffect(() => {
-    let timerId;
-    if (!isRunning) {
-      return;
-    }
+    let timerid;
+    if (!isRunning) return;
 
-    timerId = setInterval(() => {
+    timerid = setInterval(() => {
       setTime((prev) => prev + 5);
     }, 1);
 
-    return () => clearInterval(timerId);
+    return () => clearInterval(timerid);
   }, [isRunning]);
 
-  const ms = String(time % 1000).padStart(3, "0");
-  const seconds = String(Math.floor((time % 60000) / 1000)).padStart(2, "0");
-
-  const minutes = String(Math.floor(time / 60000)).padStart(2, "0");
-  const hours = String(Math.floor(time / 3600000)).padStart(2, "0");
+  const ms = (time % 1000).toString().padStart(3, "0");
+  const seconds = Math.floor((time / 1000) % 60)
+    .toString()
+    .padStart(2, "0");
+  const minutes = Math.floor((time / 60000) % 60)
+    .toString()
+    .padStart(2, "0");
+  const hours = Math.floor(time / 3600000);
 
   return (
-    <div className="flex flex-col justify-center w-full items-center gap-5">
+    <div className="flex flex-col gap-5">
       <h3>StopWatch</h3>
       <div className="flex gap-5">
-        <button
-          className="cursor-pointer border px-2 "
-          onClick={() => setIsRunning(true)}
-        >
+        <button onClick={() => setIsRunning(true)} className="border px-2">
           Start
         </button>
         <div>
-          {hours}:{minutes}:{seconds}:{ms}
+          {minutes}:{seconds}:{ms}
         </div>
-        <button className="border px-2" onClick={() => setIsRunning(false)}>
+        <button onClick={() => setIsRunning(false)} className="border px-2">
           Stop
         </button>
       </div>
