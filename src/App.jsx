@@ -1,3 +1,4 @@
+import IntervalsCold from "./coldthinkingability/IntervalsCold";
 import AutoDisney from "./components/InterviewLevel/piyushgoyal FE machine/AutoDisney";
 import AutoInfinite from "./components/InterviewLevel/piyushgoyal FE machine/AutoInfinite";
 import StopwatchinMS from "./components/InterviewLevel/piyushgoyal FE machine/StopwatchinMS";
@@ -5,7 +6,8 @@ import StopwatchinMS from "./components/InterviewLevel/piyushgoyal FE machine/St
 const App = () => {
   return (
     <div className="w-full h-screen flex">
-      <StopwatchinMS />
+      <IntervalsCold />
+      {/* <StopwatchinMS /> */}
       {/* <AutoInfinite /> */}
       {/* <AutoDisney /> */}
       {/* <StopwatchinMS /> */}

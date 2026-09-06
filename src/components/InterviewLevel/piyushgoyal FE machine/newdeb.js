@@ -96,7 +96,7 @@ Array.prototype.myReduce = function (initialVal, cb) {
 function add(a, b, c) {
   return a + b + c;
 }
-
+ 
 function curry(a) {
   return function (b) {
     return function (c) {
