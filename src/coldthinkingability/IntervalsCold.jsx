@@ -6,32 +6,34 @@ const IntervalsCold = () => {
 
   useEffect(() => {
     if (!isRunning) return;
-    let timerID;
-    timerID = setInterval(() => {
-      setTime((prev) => prev + 1);
-    }, 1000);
+    let timerId;
 
-    return () => clearInterval(timerID);
+    timerId = setInterval(() => {
+      setTime((prev) => prev + 10);
+    }, 10);
+
+    return () => clearInterval(timerId);
   }, [isRunning]);
 
-  const seconds = String(time % 60).padStart(2, "0");
-  const hours = String(Math.floor(time / (60 * 60))).padStart(2, "0");
-  const minutes = String(Math.floor((time % 3600) / 60)).padStart(2, "0");
+  const ms = String(Math.floor(time % 1000)).padStart(3, "0");
+  const timeinSec = time / 1000;
+  const seconds = Math.floor((time / 1000) % 60);
+  const minutes = String(Math.floor((timeinSec % 3600) / 60)).padStart(2, "0");
+  const hours = String(Math.floor(timeinSec / 3600)).padStart(2, "0");
 
   return (
-    <div className="flex flex-col gap-5 justify-center items-center w-full h-full">
-      Hey guys
-      <div className="flex gap-3">
-        <button onClick={() => setIsRunning(true)} className="border px-2">
+    <div className="flex w-full flex-col gap-4 h-full justify-center items-center">
+      <h1>StopWatch</h1>
+      <div className="flex gap-5 ">
+        <button className="border px-2" onClick={() => setIsRunning(true)}>
           Start
         </button>
         <div>
-          {hours}:{minutes}:{seconds}
+          {hours}:{minutes}:{seconds}:{ms}
         </div>
-        <button onClick={() => setIsRunning(false)} className="border px-2">
+        <button className="border px-2" onClick={() => setIsRunning(false)}>
           Stop
         </button>
-        <button className="border px-2">Reset</button>
       </div>
     </div>
   );
